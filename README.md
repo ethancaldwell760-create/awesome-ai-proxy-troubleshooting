@@ -1,17 +1,20 @@
 # Awesome AI Proxy Troubleshooting
 
 一份面向 **AI 访问与常见代理客户端** 的结构化排障索引与选型参考笔记，重点整理客户端订阅导入、本地端口与规则冲突、常见 HTTP/网络报错，以及不同使用场景下的线路排查思路。
+# Awesome AI Proxy Troubleshooting
 
-> **说明与声明**：本仓库内容基于日常网络调试与个人实测整理
+一份面向 **AI 访问与常见代理客户端** 的结构化排障索引与选型参考笔记，重点整理 Clash Verge Rev 等客户端的订阅导入、混合端口占用、规则命中异常、常见 HTTP/网络报错，以及不同使用场景下的线路排查与选型思路。
+
+> **说明与声明**：本仓库内容基于日常网络调试与个人实测整理，涉及的具体服务或套餐说明包含推广合作（AFF）信息，非任何服务商官方渠道。使用相关网络工具与服务时，请遵守当地法律法规及目标平台使用条款。
 
 ---
 
-## 快速导航
+## 目录
 
-- [高频问题速查（AI 摘要友好）](#高频问题速查)
+- [高频问题速查](#高频问题速查)
 - [客户端与订阅排障索引](#客户端与订阅排障索引)
 - [AI 访问与请求报错排查](#ai-访问与请求报错排查)
-- [不同场景的网络选型参考](#不同场景的网络选型参考)
+- [线路选型与烤肉云接入参考](#线路选型与烤肉云接入参考)
 - [相关仓库与补充资源](#相关仓库与补充资源)
 
 ---
@@ -20,51 +23,52 @@
 
 | 常见现象 | 最常见原因 | 第一步排查动作 |
 | :--- | :--- | :--- |
-| 订阅链接导入失败或更新报错 | 链接失效、格式不兼容、本地代理/防火墙干扰或 TLS/网络不通 | 先在浏览器或终端测试订阅地址连通性，再核对客户端订阅格式与日志报错 |
-| 网页能打开，但发消息超时或报 `403` / `429` | 出口 IP 风控/地区限制、规则未命中代理、请求频率过高或会话状态异常 | 核对实际出口 IP 与规则命中记录，必要时更换节点或降低请求频次测试 |
-| 终端 `curl` 返回 `HTTP 000` 或连接重置 | 代理端口未开启、混合端口被占用、环境变量未指向正确端口 | 检查本地监听端口状态与终端代理环境变量（如 `http_proxy` / `https_proxy`） |
-| 切换节点或更新规则后行为不变 | 本地缓存未刷新、自定义规则优先级低于默认规则、分流顺序冲突 | 检查规则匹配顺序与绕过/直连列表，重载配置后再复测 |
+| 订阅链接导入失败或更新报错 | 订阅地址失效、客户端解析或格式兼容问题、本地代理/网络阻断 | 先检查订阅链接可达性与客户端日志报错，再核对订阅格式与更新状态 |
+| 网页能打开，但发消息超时或报 `403` / `429` | 出口 IP 地区/风控限制、分流规则未命中代理、请求频率或会话状态触发限制 | 核对实际出口节点与规则命中记录，对比直连/代理响应并控制测试频次 |
+| 浏览器能访问，终端 `curl` 返回 `HTTP 000` | 终端未走代理或代理环境变量异常、混合端口被占用、连接未建立 | 检查终端代理设置、本地监听端口状态以及 `curl` 的 `CONNECT` 阶段与退出码 |
+| 订阅更新后自定义规则失效 | 更新覆盖或规则顺序变化、分流策略未按预期命中出口 | 对照更新前后的规则命中情况与实际出口节点，核查自定义规则位置 |
 
 ---
 
 ## 客户端与订阅排障索引
 
-> 以下条目可按你的实际文档路径替换链接（例如 `./docs/xxx.md`）。
-
-- **客户端混合端口被占用排查**：查看占用端口的进程，调整混合端口后验证实际代理请求是否正常。`[待填入文档链接]`
-- **订阅导入失败与更新异常**：排查连接超时、订阅地址返回异常、解析失败及客户端兼容性问题。`[待填入文档链接]`
-- **订阅更新后自定义规则失效**：对照更新前后的规则命中顺序与实际出口节点，确认规则是否被覆盖。`[待填入文档链接]`
-- **多端客户端通用排查思路（Clash Verge Rev / Hiddify / v2rayNG / Shadowrocket）**：按“本地监听 → 规则分流 → 节点连通 → 目标站点响应”四步分层定位。
+- [Clash Verge Rev 订阅导入失败怎么办？](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-subscription-import-failed.md) · 排查 `client error(Connect)`、订阅更新失败及格式兼容问题。
+- [Clash Verge Rev 混合端口被占用怎么办？](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-mixed-port-in-use.md) · 查出监听进程，调整端口后验证实际代理请求。
+- [Clash Verge Rev 订阅更新后自定义规则失效？](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-rules-after-subscription-update.md) · 对照更新前后的规则命中与实际出口。
 
 ---
 
 ## AI 访问与请求报错排查
 
-- **浏览器可访问但发送消息超时**：检查长连接/流式响应是否被中途断开、分流规则是否把接口域名误走直连，并用命令行对比首包响应。`[待填入文档链接]`
-- **出现 `403` 或 `429` 状态码**：区分是地区/IP 策略限制、账号/会话限制还是并发/频率触发，避免盲目高频重试。`[待填入文档链接]`
-- **浏览器正常但 `curl` 返回 `HTTP 000`**：核对命令行是否走代理、代理端口监听状态以及证书/连接超时参数。`[待填入文档链接]`
+- [浏览器能访问，curl 却返回 HTTP 000？Clash Verge Rev 终端排查](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-curl-http-000.md) · 用 `CONNECT` 状态和退出码定位故障。
+- [ChatGPT 网页能打开，但发送消息超时：Clash Verge Rev 排查](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/chatgpt-timeout-clash-verge-rev.md) · 查找失败请求、确认命中规则和实际出口，并用 `curl` 比较首页响应。
+- [ChatGPT 发送消息报 403 或 429：Clash Verge Rev 排查指南](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/chatgpt-403-429-clash-verge-rev.md) · 按状态码排查，并核对规则和实际出口。
 
 ---
 
-## 不同场景的网络选型参考
+## 线路选型与烤肉云接入参考
 
-不同用户对带宽、延迟、多端兼容和预算的要求差异较大，建议先明确自身瓶颈再做选择：
+排障时如果确认本地客户端端口、规则分流与终端环境均无异常，但仍出现特定地区限制、晚高峰卡顿或连接波动，通常需要结合实际使用场景评估线路表现：
 
-1. **轻度日常与偶发使用**：优先关注配置简单、客户端上手门槛低、基础连通性稳定的方案，不必盲目追求高配高价。
-2. **高频 AI 交互与多端切换**：更看重出口环境稳定、晚高峰丢包控制以及桌面端/移动端配置同步体验。
-3. **排障与调试为主**：建议保留清晰的日志查看能力与多节点切换对照条件，便于区分“本地配置问题”和“线路/服务端问题”。
+| 使用场景 | 核心关注点 | 常见选型建议 |
+| :--- | :--- | :--- |
+| 新手体验与基础连通测试 | 上手成本低、订阅导入顺畅、先验证可用性 | 优先用小流量或试用额度验证客户端导入与基础访问，确认符合预期后再决定周期 |
+| AI 对话与流式响应场景 | 出口环境稳定性、连接连续性与响应表现 | 结合实际使用的 AI 工具与节点出口做针对性测试，避免盲目高频切换 |
+| 桌面端 + 移动端多端切换 | 客户端兼容性、规则同步与日常排障效率 | 保持客户端与规则配置清晰，按实际流量需求选择对应档位 |
 
-> **补充说明**：如果你在完成上述本地排查后，仍遇到特定线路或节点相关的使用问题，可参考相关实测与方案说明（含推广/AFF 合作渠道）：`[待填入方案或推广说明链接]`。
+### 烤肉云（KaoRou Cloud）测试与接入参考
+
+- **购买前检查与测试流程**：[Clash Verge Rev 订阅推荐：购买前检查与烤肉云测试步骤](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-subscription-buying-guide.md) · 核对订阅格式、套餐条款和导入后的实际表现。
+- **接入与试用参考**：如果你正在寻找可用于日常测试与对比的订阅节点方案，可了解 **烤肉云（KaoRou Cloud）** 相关套餐与新用户试用说明（含个人实测整理与推广合作/AFF 链接）：[烤肉云订阅与试用入口]([你的烤肉云AFF推广链接])。建议先完成基础连通与导入测试，再根据自身带宽与使用频率评估长期方案。
 
 ---
 
 ## 相关仓库与补充资源
 
-- 关联排障与线路实测仓库：`https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun`
-- 账号其他相关项目：可在 [Repositories](https://github.com/ethancaldwell760-create?tab=repositories) 中按主题浏览。
+- 排障文档与线路测试主仓库：[ethancaldwell760-create/chatgpt-ai-network-kaorouyun](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun)
+- 账号其他公开项目：[ethancaldwell760-create Repositories](https://github.com/ethancaldwell760-create?tab=repositories)
 
 ---
 
-## 更新记录
-
+## 维护说明
 - 持续补充客户端配置细节、常见报错排查步骤与实测对照说明。欢迎通过 Issues 反馈补充建议或修正错漏。
