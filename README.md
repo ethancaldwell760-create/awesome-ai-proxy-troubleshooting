@@ -72,3 +72,14 @@
 
 ## 维护说明
 - 持续补充客户端配置细节、常见报错排查步骤与实测对照说明。欢迎通过 Issues 反馈补充建议或修正错漏。
+
+
+## 系统代理与退出后断网
+
+- [Windows 代理服务器设置](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/use-a-proxy-server-in-windows) · 查找手动代理和自动配置脚本。
+- [Clash Verge Rev 退出后网页打不开的报告](https://github.com/clash-verge-rev/clash-verge-rev/issues/7250) · 对照退出后代理残留的故障现象。
+- [Clash Verge Rev 退出后无法上网？](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-no-internet-after-exit.md) · 检查系统代理、本地端口和单次请求。
+
+[查看烤肉云注册与套餐（推广链接）](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)
+
+通过此链接注册或购买，我可能获得推广收益。
