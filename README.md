@@ -41,7 +41,7 @@
 ## AI 访问与请求报错排查
 
 - [浏览器能访问，curl 却返回 HTTP 000？Clash Verge Rev 终端排查](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-curl-http-000.md) · 用 `CONNECT` 状态和退出码定位故障。
-- [ChatGPT 网页能打开，但发送消息超时：Clash Verge Rev 排查](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/chatgpt-timeout-clash-verge-rev.md) · 查找失败请求、确认命中规则和实际出口，并用 `curl` 比较首页响应。
+- [ChatGPT 网页能打开，但发送消息超时：Clash Verge Rev 排查](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun#2026-clash-verge-rev-排查笔记chatgpt-能打开但发送消息超时怎么办) · 查找失败请求、确认命中规则和实际出口，并用 `curl` 比较首页响应。
 - [ChatGPT 发送消息报 403 或 429：Clash Verge Rev 排查指南](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/chatgpt-403-429-clash-verge-rev.md) · 按状态码排查，并核对规则和实际出口。
 
 ---
