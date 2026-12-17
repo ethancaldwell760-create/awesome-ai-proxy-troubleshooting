@@ -80,6 +80,6 @@
 - [Clash Verge Rev 退出后网页打不开的报告](https://github.com/clash-verge-rev/clash-verge-rev/issues/7250) · 对照退出后代理残留的故障现象。
 - [Clash Verge Rev 退出后无法上网？](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-no-internet-after-exit.md) · 检查系统代理、本地端口和单次请求。
 
-[查看烤肉云注册与套餐（推广链接）](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)
+[查看烤肉云注册与套餐](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)
 
 通过此链接注册或购买，我可能获得推广收益。
