@@ -90,3 +90,8 @@
 - [Clash Verge Rev TUN 睡眠唤醒后 DNS 异常](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-tun-dns-leak-after-sleep.md) · 适用于 macOS 睡眠唤醒后出现解析异常，附 Windows 对照命令。上游复现报告：[Issue #7593](https://github.com/clash-verge-rev/clash-verge-rev/issues/7593)。
 
 [烤肉云注册入口（推广链接）](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)。通过此链接注册或购买时，我可能获得推广收益。
+
+
+## DNS 排障补充索引
+
+- [dig 提示 Truncated, retrying in TCP 后超时，如何定位 DNS 故障？](docs/dig-truncated-tcp.md) · 对比 UDP 截断响应与 TCP 查询。
