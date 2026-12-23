@@ -27,4 +27,5 @@ dig -r "@$server" "$name" "$kind" +tcp +time=3 +tries=1
 
 如果开启 TUN 或 DNS 劫持，核对客户端日志中实际处理请求的解析器。浏览器使用加密 DNS 时，还需分别检查其设置。向维护者报告时注明测试时间、传输方式和状态，隐去内网地址及私有域名。
 
-推广披露：通过[烤肉云注册链接](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)注册或购买，我可能获得佣金。
+推荐线路
+[烤肉云注册链接](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)
