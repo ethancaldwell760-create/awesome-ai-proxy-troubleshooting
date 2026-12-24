@@ -97,3 +97,5 @@
 - [dig 提示 Truncated, retrying in TCP 后超时，如何定位 DNS 故障？](docs/dig-truncated-tcp.md) · 对比 UDP 截断响应与 TCP 查询。
 
 - [dig 能解析完整域名，短主机名却失败？](docs/dig-search-suffix.md) · 对比绝对名称和 DNS 搜索后缀。
+
+- [dig +short 没有输出，域名就不存在吗？](docs/dig-empty-answer.md) · 对照 A 和 AAAA 查询，区分 NODATA、NXDOMAIN 和超时。
