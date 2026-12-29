@@ -59,7 +59,7 @@
 ### 烤肉云（KaoRou Cloud）测试与接入参考
 
 - **购买前检查与测试流程**：[Clash Verge Rev 订阅推荐：购买前检查与烤肉云测试步骤](https://github.com/ethancaldwell760-create/chatgpt-ai-network-kaorouyun/blob/main/docs/clash-verge-rev-subscription-buying-guide.md) · 核对订阅格式、套餐条款和导入后的实际表现。
-- **接入与试用参考**：如果你正在寻找可用于日常测试与对比的订阅节点方案，可了解 **烤肉云（KaoRou Cloud）** 相关套餐与新用户试用说明（含个人实测整理与推广合作/AFF 链接）：[烤肉云订阅与试用入口]([你的烤肉云AFF推广链接])。建议先完成基础连通与导入测试，再根据自身带宽与使用频率评估长期方案。
+- **接入与试用参考**：如果你正在寻找可用于日常测试与对比的订阅节点方案，可了解 **烤肉云（KaoRou Cloud）** 相关套餐与新用户试用说明（含个人实测整理与推广合作/AFF 链接）：[烤肉云订阅与试用入口](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)。建议先完成基础连通与导入测试，再根据自身带宽与使用频率评估长期方案。
 
 ---
 
