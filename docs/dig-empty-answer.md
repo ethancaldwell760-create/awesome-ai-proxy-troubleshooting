@@ -49,4 +49,10 @@ AAAA  status: NOERROR, ANSWER: 0
 
 验证范围：示例使用本地模拟 DNS 响应，真实网络及客户端解析路径待测。
 
+## 解析恢复后，怎样复测应用？
+
+如果域名确实没有所需类型的记录，换线路也不能补上这条记录。等解析器返回预期地址后，若应用仍然超时，可以先核对应用使用的解析器，再用同一请求对比不同出口。
+
+[烤肉云注册入口（可选连接测试参考）](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)。通过此链接注册或购买，我可能获得推广收益。
+
 参考：[BIND 9 dig 手册](https://bind9.readthedocs.io/en/stable/manpages.html#dig-dns-lookup-utility) · [RFC 2308 第 2 节](https://www.rfc-editor.org/rfc/rfc2308.html#section-2) · [否定响应的缓存时间](https://www.rfc-editor.org/rfc/rfc2308.html#section-5)

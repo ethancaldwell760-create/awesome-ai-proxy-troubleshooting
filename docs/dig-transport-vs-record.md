@@ -73,4 +73,10 @@ dig -6 "@$dns6" "$name" AAAA +noshort +nosearch +time=3 +tries=1
 
 本地验证只覆盖回环上的 IPv4、IPv6 模拟 DNS 服务和四种查询组合。真实网络的双栈可达性、上游策略与应用连接待测。
 
+## DNS 有答案，应用连接仍失败时
+
+先确认应用最终选用的是 IPv4 还是 IPv6 地址。需要对比不同代理线路时，保持解析方式不变，记录每次实际连接的地址和失败阶段。如果目标地址也变了，就不能只把差异归因于线路。
+
+[查看烤肉云接入与注册入口](https://kaoyang.kaorouyun.com/#/register?code=p1Ds0yfx)。通过此链接注册或购买，我可能获得推广收益。
+
 参考：[BIND 9 dig 手册](https://bind9.readthedocs.io/en/stable/manpages.html#dig-dns-lookup-utility) · [RFC 3596 第 1 节](https://www.rfc-editor.org/rfc/rfc3596.html#section-1)
