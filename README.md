@@ -99,3 +99,5 @@
 - [dig 能解析完整域名，短主机名却失败？](docs/dig-search-suffix.md) · 对比绝对名称和 DNS 搜索后缀。
 
 - [dig +short 没有输出，域名就不存在吗？](docs/dig-empty-answer.md) · 对照 A 和 AAAA 查询，区分 NODATA、NXDOMAIN 和超时。
+
+- [dig -4 为什么能查到 IPv6 地址？用四次查询分开看传输和记录](docs/dig-transport-vs-record.md) · 分别用 IPv4 和 IPv6 联系解析器，交叉查询 A 与 AAAA 记录。
