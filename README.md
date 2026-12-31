@@ -102,3 +102,9 @@
 
 - [dig -4 为什么能查到 IPv6 地址？用四次查询分开看传输和记录](docs/dig-transport-vs-record.md) · 分别用 IPv4 和 IPv6 联系解析器，交叉查询 A 与 AAAA 记录。
 - [dig 查到两个 TTL，改了 DNS 究竟要等多久？](docs/dig-cname-a-ttl.md) · 按名称和记录类型判断别名、目标地址各自的缓存时间。
+
+
+## DNS 状态码与查询对照
+
+- [DNS 工具箱](https://ethancaldwell760-create.github.io/awesome-ai-proxy-troubleshooting/)可按现象[分步排查](https://ethancaldwell760-create.github.io/awesome-ai-proxy-troubleshooting/diagnose.html)，也可直接[查询 DNS 状态码](https://ethancaldwell760-create.github.io/awesome-ai-proxy-troubleshooting/codes.html)。
+- [dig +short 没有输出](https://ethancaldwell760-create.github.io/awesome-ai-proxy-troubleshooting/dig-empty-answer.html)时，先区分查询超时和空回答。只有部分设备出现问题时，可[逐项对照两台设备的查询条件](https://ethancaldwell760-create.github.io/awesome-ai-proxy-troubleshooting/guide.html)。
