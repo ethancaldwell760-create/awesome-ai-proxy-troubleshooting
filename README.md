@@ -101,3 +101,4 @@
 - [dig +short 没有输出，域名就不存在吗？](docs/dig-empty-answer.md) · 对照 A 和 AAAA 查询，区分 NODATA、NXDOMAIN 和超时。
 
 - [dig -4 为什么能查到 IPv6 地址？用四次查询分开看传输和记录](docs/dig-transport-vs-record.md) · 分别用 IPv4 和 IPv6 联系解析器，交叉查询 A 与 AAAA 记录。
+- [dig 查到两个 TTL，改了 DNS 究竟要等多久？](docs/dig-cname-a-ttl.md) · 按名称和记录类型判断别名、目标地址各自的缓存时间。
