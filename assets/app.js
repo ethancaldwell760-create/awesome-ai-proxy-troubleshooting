@@ -1,3 +1,4 @@
+catalog.unshift(["dig 查询结果解读", "dig-reader.html", "DNS dig 空回答 SERVFAIL NXDOMAIN 超时 TTL 截断"])
 const $=sel=>document.querySelector(sel), all=sel=>Array.from(document.querySelectorAll(sel))
 const toggleMenu=enabled=>{
  $('#side').classList.toggle('open',enabled)
